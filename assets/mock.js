@@ -1,0 +1,95 @@
+// 2027リニューアル モック 共通パーツ（ヘッダー・フッター・スマホ下部ボタン）
+// 本番ではテーマのメニュー・フッターウィジェットに置き換える
+(function () {
+  var LIVE = 'https://sterling-squad.com';
+  var prod = document.body.dataset.prod || '/';
+
+  var menu = [
+    ['長野（長野市）', [
+      ['nagano.html', '長野の陸上クラブ（総合）', '小学生〜一般・全クラス'],
+      [LIVE + '/project2028', '中学生 長距離クラス', 'PROJECT 2028・全中駅伝へ'],
+      ['nagano.html#junior-sprint', '中学生 短距離クラス', '土曜・100m・200m'],
+      ['class-start.html', 'ランニングスタートクラス', '初心者〜完走・サブ4.5'],
+      ['class-general.html', '一般クラス', 'フルマラソン サブ3〜サブ4']]],
+    ['埼玉（彩湖）', [['me-3.html', 'ME-3', 'サブ3.5〜サブ2.5・日曜朝']]],
+    ['どこからでも', [
+      ['personal.html', '完全個別サポート', '長野・東京・埼玉／オンライン'],
+      ['price.html', 'クラス・料金一覧', '全クラスを比較']]]
+  ];
+
+  var dd = '', sp = '';
+  menu.forEach(function (g) {
+    dd += '<b>' + g[0] + '</b>';
+    sp += '<b>' + g[0] + '</b>';
+    g[1].forEach(function (m) {
+      dd += '<a href="' + m[0] + '">' + m[1] + '<small>' + m[2] + '</small></a>';
+      sp += '<a href="' + m[0] + '">' + m[1] + '</a>';
+    });
+    if (g[1].length % 2) dd += '<a></a>';
+  });
+
+  var header =
+    '<div class="mock-note">モック（確認用）— 本番には未反映｜反映先: <a href="' + LIVE + prod + '" target="_blank">' + LIVE.replace('https://', '') + prod + '</a></div>' +
+    '<header class="hd"><div class="wrap">' +
+    '<a class="logo" href="index.html"><i></i>Sterling Squad</a>' +
+    '<nav class="gnav" aria-label="メインメニュー"><div><a class="top" href="index.html#classes">クラスを探す ▾</a><div class="dd">' + dd + '</div></div>' +
+    '<a class="top" href="price.html">料金</a>' +
+    '<a class="top" href="' + LIVE + '/staff">コーチ</a>' +
+    '<a class="top" href="' + LIVE + '/archives/category/%e3%82%b3%e3%83%a9%e3%83%a0">コラム</a>' +
+    '<a class="top" href="' + LIVE + '/news">ニュース</a></nav>' +
+    '<a class="btn btn-y cta" href="trial.html">無料体験会に申し込む</a>' +
+    '<button class="burger" aria-label="メニュー">☰</button></div>' +
+    '<nav class="spnav">' + sp + '<b>そのほか</b><a href="trial.html">体験会・申し込み</a><a href="' + LIVE + '/staff">コーチ紹介</a><a href="' + LIVE + '/archives/category/%e3%82%b3%e3%83%a9%e3%83%a0">コラム</a><a href="' + LIVE + '/news">ニュース</a></nav></header>';
+
+  var footer =
+    '<footer class="ft"><div class="wrap"><div class="fcols">' +
+    '<div><h4>STERLING SQUAD</h4><p class="base">長野・埼玉・東京のランニングクラブ。運営：株式会社BUENO sports</p>' +
+    '<p class="base"><b style="color:#fff">長野校</b><br>長野運動公園総合運動場（長野市吉田5丁目1-19）<br>BUENO sportsジム（長野市川中島町原1396-4）</p>' +
+    '<p class="base"><b style="color:#fff">ME-3（埼玉）</b><br>彩湖・道満グリーンパーク（戸田市重瀬745）</p></div>' +
+    '<div><h4>長野のクラス</h4><ul><li><a href="nagano.html">長野の陸上クラブ（総合）</a></li><li><a href="nagano.html#classes">小学生クラス</a></li><li><a href="' + LIVE + '/project2028">中学生 長距離クラス（PROJECT 2028）</a></li><li><a href="nagano.html#junior-sprint">中学生 短距離クラス</a></li><li><a href="class-start.html">ランニングスタートクラス</a></li><li><a href="class-general.html">一般クラス（サブ3〜4）</a></li></ul></div>' +
+    '<div><h4>そのほかのサービス</h4><ul><li><a href="me-3.html">ME-3（埼玉・彩湖）</a></li><li><a href="personal.html">完全個別サポート</a></li><li><a href="price.html">クラス・料金一覧</a></li><li><a href="trial.html">体験会・単発レッスン</a></li></ul></div>' +
+    '<div><h4>Sterling Squadについて</h4><ul><li><a href="' + LIVE + '/staff">コーチ紹介</a></li><li><a href="' + LIVE + '/archives/category/%e3%82%b3%e3%83%a9%e3%83%a0">コラム</a></li><li><a href="' + LIVE + '/news">ニュース</a></li><li><a href="' + LIVE + '/contact">お問い合わせ</a></li><li><a href="' + LIVE + '/regulation">クラブ会員規約</a></li><li><a href="' + LIVE + '/privacy-policy">プライバシーポリシー</a></li><li><a href="' + LIVE + '/legal">特定商取引法に基づく表記</a></li></ul></div>' +
+    '</div><div class="copy">Copyright © STERLING SQUAD All Rights Reserved.</div></div></footer>' +
+    '<div class="mbar"><a class="btn btn-y" href="trial.html">無料体験会</a><a class="btn btn-k" href="index.html#classes">クラスを探す</a></div>';
+
+  // コーチ紹介（<div data-coaches="yz mo ka"> の順で並べる。代表の吉澤が先頭）
+  // 写真は crop_coaches.py で同じ構図（頭〜胸のロゴ）に切り抜いた正方形
+  var UP = LIVE + '/wp-content/uploads/2026/03/';
+  var COACH = {
+    yz: ['assets/img/coach-yz.jpg', 'PHYSICAL TRAINER｜代表', '吉澤 和宏',
+      ['五輪日本代表選手を担当したフィジカルトレーナー', '青山学院大学（箱根駅伝優勝）・第一生命などを担当', 'NSCA-CPT']],
+    mo: ['assets/img/coach-mo.jpg', 'RUNNING COACH', '森田 歩希',
+      ['青山学院大学OB・箱根駅伝2区区間賞／3区区間賞（区間新）・4連覇', '中学時代に5000m 14分38秒99（当時の日本中学記録）', '5000m 13分43秒・ハーフ 1時間01分28秒']],
+    ka: ['assets/img/coach-ka.jpg', 'PLAYING COACH｜ME-3代表', '金子 元気',
+      ['城西大学OB・箱根駅伝／全日本大学駅伝 出走', '10000m 28分54秒・ハーフ 62分16秒', '現役ランナー兼クリエイター']]
+  };
+  document.querySelectorAll('[data-coaches]').forEach(function (el) {
+    var ids = el.dataset.coaches.split(' ');
+    el.className = 'cgrid' + (ids.length === 2 ? ' duo' : '');
+    el.innerHTML = ids.map(function (k) {
+      var c = COACH[k];
+      return '<div class="coach"><div class="ph" style="background-image:url(' + c[0] + ');' + (c[4] || '') + '"></div><div class="bd"><div class="role">' + c[1] +
+        '</div><h3>' + c[2] + '</h3><ul><li>' + c[3].join('</li><li>') + '</li></ul></div></div>';
+    }).join('');
+  });
+
+  document.body.insertAdjacentHTML('afterbegin', header);
+  document.body.insertAdjacentHTML('beforeend', footer);
+
+  document.querySelector('.burger').addEventListener('click', function () {
+    document.querySelector('.spnav').classList.toggle('open');
+  });
+
+  // クラスの絞り込み（トップ）
+  document.querySelectorAll('.chips button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.chips button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var f = b.dataset.f;
+      document.querySelectorAll('.card[data-t]').forEach(function (c) {
+        var hit = c.dataset.t.split(' ').indexOf(f) >= 0;
+        c.classList.toggle('dim', f !== 'all' && !hit);
+        c.classList.toggle('pick', f !== 'all' && hit);
+      });
+    });
+  });
+})();
