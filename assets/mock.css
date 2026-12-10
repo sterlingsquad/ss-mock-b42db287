@@ -288,3 +288,19 @@ section.tight{padding:48px 0}
 .coach .ph{aspect-ratio:1/1;background-position:center}
 @media(max-width:800px){.coach .ph{aspect-ratio:auto}}
 @media(max-width:800px){.coach{flex-direction:row}.coach .ph{flex:0 0 120px;aspect-ratio:auto;min-height:150px;background-size:cover;background-position:center 20%}.coach .bd{flex:1}}
+/* スマホ：横スワイプをやめ、画面幅に収まる縦並びのコンパクトなリストに */
+@media(max-width:600px){
+  .ccs{display:grid;grid-template-columns:1fr;gap:10px;overflow:visible;margin:0;padding:0}
+  .cc{flex:none;min-height:0;padding:14px 16px 12px}
+  .cc h3{font-size:17px;margin:4px 0 0}
+  .cc p{font-size:12px;margin:0 0 10px}
+  .cc-foot{padding-top:10px}
+  .cc-yen b{font-size:21px}
+  .ccg{margin-bottom:18px}
+}
+/* スマホ：絞り込み中は合わないクラスを隠す（全部隠れた段は見出しごと隠す） */
+@media(max-width:600px){
+  .finder .cc.dim{display:none}
+  .finder .ccg:not(:has(.cc:not(.dim))){display:none}
+}
+.ccg-h{flex-wrap:wrap}.ccg-h small{white-space:nowrap}
