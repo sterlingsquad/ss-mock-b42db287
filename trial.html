@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】体験会のご案内｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=121111133">
-<link rel="stylesheet" href="assets/fx.css?v=121111133">
+<link rel="stylesheet" href="assets/mock.css?v=121111141">
+<link rel="stylesheet" href="assets/fx.css?v=121111141">
 <style>
 .pick{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:1000px){.pick{grid-template-columns:1fr 1fr}}
@@ -15,11 +15,13 @@
 /* 横並びのときはカード同士で行の高さを揃える（タイトルが2行になっても場所・料金の段がずれない） */
 @supports (grid-template-rows:subgrid){@media(min-width:641px){
 .pick{row-gap:0}
-.pick .card{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;margin-bottom:16px}
-.pick .card .in{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.pick .card{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;margin-bottom:16px}
+.pick .card .in{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0}
+.pick .card .spec{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
 .pick .card .in>*{align-self:start}
 .pick .card .go{align-self:end}
 }}
+.pick .nw{display:inline-block;font-style:normal}
 .pick .card .none{display:inline-block;background:var(--bg);color:var(--sub);font-weight:900;font-size:13px;border-radius:6px;padding:2px 10px;margin-bottom:8px;width:fit-content}
 .pick .card .yen .once{display:block;font-size:12px;font-weight:800;color:var(--gold)}
 .pick .card .yen s{color:#999;font-weight:400}
@@ -52,19 +54,19 @@
     <div class="pick">
       <a class="card" href="#calendar"><div class="band"><span class="area">長野</span>小学生・中学生・一般</div>
         <div class="in"><span class="free">無料</span><h3>長野のクラブ練習会</h3><p class="for">練習の雰囲気とコーチとの相性を確かめたい</p>
-        <ul class="spec"><li><span>場所</span>長野運動公園／BUENO sportsジム など（回により異なる）</li><li><span>日程</span>下のカレンダーで確認</li></ul>
+        <ul class="spec"><li><span>場所</span><div>長野運動公園／<em class="nw">BUENO sportsジム</em> など</div></li><li><span>日程</span>下のカレンダーで確認</li><li class="yen"><span>料金</span><div><b>無料</b></div></li></ul>
         <span class="go">日程を見る ↓</span></div></a>
       <a class="card" href="#calendar" id="me3"><div class="band"><span class="area">埼玉</span>ME-3・サブ3.5〜2.5</div>
         <div class="in"><span class="free">無料</span><h3>ME-3 練習体験会</h3><p class="for">日曜朝のポイント練習に参加したい</p>
-        <ul class="spec"><li><span>場所</span>彩湖・道満グリーンパーク 多目的広場</li><li><span>日程</span>毎週日曜 8:00〜（カレンダーのME-3タブ）</li></ul>
+        <ul class="spec"><li><span>場所</span><div>彩湖・<em class="nw">道満グリーンパーク</em></div></li><li><span>日程</span>毎週日曜 8:00〜</li><li class="yen"><span>料金</span><div><b>無料</b></div></li></ul>
         <span class="go">日程を見る ↓</span></div></a>
       <a class="card" href="#form" id="personal"><div class="band"><span class="area">長野</span><span class="area">東京近郊</span>1対1</div>
         <div class="in"><span class="paid">有料</span><h3>対面パーソナルレッスン</h3><p class="for">自分だけの課題をマンツーマンで見てほしい</p>
-        <ul class="spec"><li><span>場所</span>長野運動公園・BUENO sportsジム／代々木公園・皇居・国立競技場周辺 ほか</li><li class="yen"><span>料金</span><div><b>6,000円</b><small>／回</small><span class="once">初回限定　<s>通常 12,000円</s></span></div></li></ul>
+        <ul class="spec"><li><span>場所</span><div>長野・東京近郊など<em class="nw">（要問い合わせ）</em></div></li><li><span>日程</span>ご希望の日時で調整</li><li class="yen"><span>料金</span><div><b>6,000円</b><small>／回</small><span class="once">初回限定　<s>通常 12,000円</s></span></div></li></ul>
         <span class="go">申し込む ↓</span></div></a>
       <a class="card" href="class-start.html" id="start"><div class="band"><span class="area">長野</span>初心者〜完走・サブ4.5</div>
         <div class="in"><span class="none">体験会なし</span><h3>ランニングスタートクラス</h3><p class="for">走り始めたばかり・まずは完走したい</p>
-        <ul class="spec"><li><span>日程</span>第2・第4金曜 19:15〜20:45／南長野公園</li><li class="yen"><span>月会費</span><div><b>6,000円</b><small>／月</small></div></li></ul>
+        <ul class="spec"><li><span>場所</span>南長野公園</li><li><span>日程</span>第2・第4金曜 19:15〜</li><li class="yen"><span>料金</span><div><b>6,000円</b><small>／月</small><span class="once">体験会なし・入会から</span></div></li></ul>
         <span class="go">入会・相談はこちら →</span></div></a>
     </div>
     <p class="note">※ ランニングスタートクラスは体験会を行っていません。新設記念で初年度の年会費が無料です。<br>※ 無料でのクラブ練習会体験は、お1人様につき年1回までです。</p>
@@ -99,7 +101,7 @@
   </div>
 </section>
 </main>
-<script src="assets/mock.js?v=121111133"></script>
-<script src="assets/fx.js?v=121111133"></script>
+<script src="assets/mock.js?v=121111141"></script>
+<script src="assets/fx.js?v=121111141"></script>
 </body>
 </html>
