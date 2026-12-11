@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】体験会のご案内｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=121112000">
-<link rel="stylesheet" href="assets/fx.css?v=121112000">
+<link rel="stylesheet" href="assets/mock.css?v=121112100">
+<link rel="stylesheet" href="assets/fx.css?v=121112100">
 <style>
 .pick{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:1000px){.pick{grid-template-columns:1fr 1fr}}
@@ -93,11 +93,10 @@
           <label><input type="radio" name="t-plan" value="club" checked> 長野のクラブ練習会（無料）</label>
           <label><input type="radio" name="t-plan" value="me3"> ME-3 練習体験会（無料）</label>
           <label><input type="radio" name="t-plan" value="personal"> 対面パーソナルレッスン（初回6,000円）</label>
-          <label><input type="radio" name="t-plan" value="online"> オンライン フォーム分析・個別指導（有料）</label>
         </div>
       </div>
 
-      <div class="fld" data-show="t-plan=personal|online"><label>見てほしいこと<span class="op">任意・複数OK</span></label>
+      <div class="fld" data-show="t-plan=personal"><label>見てほしいこと<span class="op">任意・複数OK</span></label>
         <div class="opts">
           <label><input type="checkbox"> 練習メニューの組み立て</label><label><input type="checkbox"> 走りのフォーム</label>
           <label><input type="checkbox"> ペース配分・レース対策</label><label><input type="checkbox"> スピード・タイムが伸びない</label>
@@ -121,10 +120,11 @@
         <div data-show="t-grade=kid"><label>保護者のお名前<span class="rq">必須</span></label><input type="text" placeholder="例：山田 花子"></div>
       </div>
 
-      <div class="fld two-col">
-        <div><label>メールアドレス<span class="rq">必須</span></label><input type="email" placeholder="例：your-email@example.com"></div>
-        <div><label>電話番号<span class="op">任意</span></label><input type="tel" placeholder="当日の連絡用"></div>
+<div class="fld two-col">
+        <div><label>メールアドレス<span class="rq">必須</span></label><input type="email" name="your-email" placeholder="例：your-email@example.com"></div>
+        <div><label>メールアドレス（確認用）<span class="rq">必須</span></label><input type="email" name="your-email-confirm" placeholder="確認のため、もう一度入力してください"></div>
       </div>
+      <div class="fld"><label>電話番号<span class="op">任意</span></label><input type="tel" placeholder="当日の連絡用"></div>
 
       <div class="fld"><label>今の走力・目標<span class="op">任意</span></label>
         <input type="text" placeholder="例：1500m 5分10秒／フル 3時間40分">
@@ -153,7 +153,7 @@
   </div>
 </section>
 </main>
-<script src="assets/mock.js?v=121112000"></script>
-<script src="assets/fx.js?v=121112000"></script>
+<script src="assets/mock.js?v=121112100"></script>
+<script src="assets/fx.js?v=121112100"></script>
 </body>
 </html>

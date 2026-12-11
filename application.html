@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】入会申し込み｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=121112000">
-<link rel="stylesheet" href="assets/fx.css?v=121112000">
+<link rel="stylesheet" href="assets/mock.css?v=121112100">
+<link rel="stylesheet" href="assets/fx.css?v=121112100">
 <style>
 .flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 28px}
 @media(max-width:640px){.flow3{grid-template-columns:1fr}}
@@ -46,7 +46,7 @@
           <option value="">選択してください</option>
           <optgroup label="長野"><option>小学生クラス</option><option>中学生 長距離クラス（PROJECT 2028）</option><option>中学生 短距離クラス</option><option value="running-start">ランニングスタートクラス（初心者〜サブ4.5）</option><option>一般クラス（サブ3〜サブ4）</option></optgroup>
           <optgroup label="埼玉"><option>ME-3（彩湖）</option></optgroup>
-          <optgroup label="完全個別サポート"><option>完全個別サポート（長野）</option><option>完全個別サポート（東京近郊）</option><option>オンライン フォーム分析＆個別指導</option></optgroup>
+          <optgroup label="完全個別サポート"><option>完全個別サポート（長野）</option><option>完全個別サポート（東京近郊）</option></optgroup>
         </select>
       </div>
       <div class="fld two-col">
@@ -73,16 +73,28 @@
           </select></div>
         <div><label>陸上・ランニング歴<span class="rq">必須</span></label><select><option>選択してください</option><option>未経験</option><option>1年未満</option><option>1〜3年</option><option>3年以上</option></select></div>
       </div>
-      <div class="fld two-col" data-show="a-grade=kid">
-        <div><label>学校名<span class="rq">必須</span></label><input type="text" placeholder="例：長野市立〇〇中学校"></div>
+      <div class="fld" data-show="a-grade=kid"><label>学校名<span class="rq">必須</span></label><input type="text" placeholder="例：長野市立〇〇中学校"></div>
+
+      <div data-show="a-grade=kid">
+      <h3 class="grp">保護者の方</h3>
+      <p class="hint" style="margin:-6px 0 14px">小学生・中学生・高校生の方は、保護者の方の情報もご記入ください。会費のご案内や緊急時のご連絡に使います。</p>
+      <div class="fld two-col">
         <div><label>保護者のお名前<span class="rq">必須</span></label><input type="text" placeholder="例：山田 花子"></div>
+        <div><label>フリガナ<span class="rq">必須</span></label><input type="text" placeholder="例：ヤマダ ハナコ"></div>
+      </div>
+      <div class="fld two-col">
+        <div><label>続柄<span class="rq">必須</span></label><select><option>選択してください</option><option>母</option><option>父</option><option>その他</option></select></div>
+        <div><label>緊急連絡先<span class="op">任意</span></label><input type="tel" placeholder="下の電話番号と別の番号があれば"></div>
+      </div>
       </div>
 
       <h3 class="grp">3. ご連絡先</h3>
-      <div class="fld two-col">
-        <div><label>メールアドレス<span class="rq">必須</span></label><input type="email" placeholder="例：your-email@example.com"></div>
-        <div><label>電話番号<span class="rq">必須</span></label><input type="tel" placeholder="例：09012345678"></div>
+      <p class="hint" style="margin:-6px 0 14px">小学生・中学生・高校生の方は、保護者の方のメールアドレス・電話番号をご記入ください。</p>
+<div class="fld two-col">
+        <div><label>メールアドレス<span class="rq">必須</span></label><input type="email" name="your-email" placeholder="例：your-email@example.com"></div>
+        <div><label>メールアドレス（確認用）<span class="rq">必須</span></label><input type="email" name="your-email-confirm" placeholder="確認のため、もう一度入力してください"></div>
       </div>
+      <div class="fld"><label>電話番号<span class="rq">必須</span></label><input type="tel" placeholder="例：09012345678"></div>
       <div class="fld"><label>ご住所<span class="rq">必須</span></label><input type="text" placeholder="例：〒380-0000 長野県長野市〇〇 1-2-3"></div>
 
       <h3 class="grp">4. そのほか</h3>
@@ -100,8 +112,8 @@
   </div>
 </section>
 </main>
-<script src="assets/mock.js?v=121112000"></script>
-<script src="assets/fx.js?v=121112000"></script>
+<script src="assets/mock.js?v=121112100"></script>
+<script src="assets/fx.js?v=121112100"></script>
 <script>
 // /application?plan=running-start で開くとランニングスタートクラスを選んだ状態にする（本番の動きと同じ）
 if (new URLSearchParams(location.search).get('plan') === 'running-start') document.querySelector('[name="a-plan"]').value = 'running-start';

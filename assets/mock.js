@@ -139,6 +139,16 @@
     form.addEventListener('change', upd); upd();
   });
 
+  // メールアドレスの確認欄：一致しなければその場で知らせる（本番はスニペット「メールアドレス一致」が送信時にも同じ文言で止める）
+  document.querySelectorAll('input[name="your-email-confirm"]').forEach(function (c) {
+    var e = c.form.querySelector('input[name="your-email"]');
+    var msg = document.createElement('small');
+    msg.className = 'err'; msg.textContent = '確認用のメールアドレスが一致しません。';
+    c.insertAdjacentElement('afterend', msg);
+    function chk() { msg.style.display = c.value && c.value.trim() !== e.value.trim() ? 'block' : 'none'; }
+    c.addEventListener('input', chk); e.addEventListener('input', chk); chk();
+  });
+
   // クラスの絞り込み（トップ）
   document.querySelectorAll('.chips button').forEach(function (b) {
     b.addEventListener('click', function () {

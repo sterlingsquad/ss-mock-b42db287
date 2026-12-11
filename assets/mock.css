@@ -515,3 +515,4 @@ h1.phr,h2.phr{text-wrap:balance}
 .cform .agree{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;margin:8px 0 18px}
 .cform .send{text-align:center}
 .cform .send .btn{min-width:260px;border:0;font-size:16px;cursor:pointer}
+.cform .err{display:none;color:#c0392b;font-size:12px;font-weight:700;margin-top:6px}
