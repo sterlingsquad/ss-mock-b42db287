@@ -488,3 +488,30 @@ h1.phr,h2.phr{text-wrap:balance}
 .prose blockquote{margin:1.6em 0;padding:18px 22px;background:var(--bg);border-left:4px solid var(--y);border-radius:0 12px 12px 0;font-size:15px}
 .prose blockquote p{margin:0 0 .6em}
 .prose blockquote p:last-child{margin:0;font-size:13px;color:var(--sub)}
+/* お問い合わせ（本番は Contact Form 7 の出力に同じクラス名を付けて当てる） */
+.routes{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.routes{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.routes{grid-template-columns:1fr}}
+.routes a{position:relative;padding-right:34px}
+.routes a::after{content:"→";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:900}
+.cform{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+@media(max-width:640px){.cform{padding:20px 16px}}
+.cform .req-note{font-size:13px;color:var(--sub);margin:0 0 18px}
+.cform .fld{margin-bottom:20px}
+.cform .fld label,.cform .fld>label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.cform .rq,.cform .op{display:inline-block;font-size:11px;font-weight:800;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:1px}
+.cform .rq{background:var(--ink);color:#fff}
+.cform .op{background:var(--bg);color:var(--sub)}
+.cform .req-note .rq{margin:0 2px 0 0}
+.cform input[type=text],.cform input[type=email],.cform input[type=tel],.cform select,.cform textarea{width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;background:#fff}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--y);border-color:var(--ink)}
+.cform .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.cform .two-col{grid-template-columns:1fr}}
+.cform .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.cform .opts{grid-template-columns:1fr}}
+.cform .opts label{display:flex;gap:8px;align-items:center;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;cursor:pointer}
+.cform .opts label:has(input:checked){border-color:var(--ink);background:var(--y2)}
+.cform .hint{display:block;font-size:12px;color:var(--sub);margin-top:6px}
+.cform .agree{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;margin:8px 0 18px}
+.cform .send{text-align:center}
+.cform .send .btn{min-width:260px;border:0;font-size:16px;cursor:pointer}

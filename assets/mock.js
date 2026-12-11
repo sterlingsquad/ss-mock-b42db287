@@ -48,7 +48,7 @@
     '<p class="base"><b style="color:#fff">ME-3（埼玉）</b><br>彩湖・道満グリーンパーク（戸田市重瀬745）</p></div>' +
     '<div><h4>長野のクラス</h4><ul><li><a href="nagano.html">長野の陸上クラブ（総合）</a></li><li><a href="nagano.html#classes">小学生クラス</a></li><li><a href="' + LIVE + '/project2028">中学生 長距離クラス（PROJECT 2028）</a></li><li><a href="nagano.html#junior-sprint">中学生 短距離クラス</a></li><li><a href="class-start.html">ランニングスタートクラス</a></li><li><a href="class-general.html">一般クラス（サブ3〜4）</a></li></ul></div>' +
     '<div><h4>そのほかのサービス</h4><ul><li><a href="me-3.html">ME-3（埼玉・彩湖）</a></li><li><a href="personal.html">完全個別サポート</a></li><li><a href="price.html">クラス・料金一覧</a></li><li><a href="trial.html">体験会・単発レッスン</a></li></ul></div>' +
-    '<div><h4>Sterling Squadについて</h4><ul><li><a href="coaches.html">コーチ紹介</a></li><li><a href="column.html">コラム</a></li><li><a href="news.html">ニュース</a></li><li><a href="' + LIVE + '/contact">お問い合わせ</a></li><li><a href="' + LIVE + '/regulation">クラブ会員規約</a></li><li><a href="' + LIVE + '/privacy-policy">プライバシーポリシー</a></li><li><a href="' + LIVE + '/legal">特定商取引法に基づく表記</a></li></ul></div>' +
+    '<div><h4>Sterling Squadについて</h4><ul><li><a href="coaches.html">コーチ紹介</a></li><li><a href="column.html">コラム</a></li><li><a href="news.html">ニュース</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="' + LIVE + '/regulation">クラブ会員規約</a></li><li><a href="' + LIVE + '/privacy-policy">プライバシーポリシー</a></li><li><a href="' + LIVE + '/legal">特定商取引法に基づく表記</a></li></ul></div>' +
     '</div><div class="copy">Copyright © STERLING SQUAD All Rights Reserved.</div></div></footer>' +
     '<div class="mbar"><a class="btn btn-y" href="trial.html">無料体験会</a><a class="btn btn-k" href="index.html#classes">クラスを探す</a></div>';
 
