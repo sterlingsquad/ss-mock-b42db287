@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】体験会のご案内｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=121111900">
-<link rel="stylesheet" href="assets/fx.css?v=121111900">
+<link rel="stylesheet" href="assets/mock.css?v=121112000">
+<link rel="stylesheet" href="assets/fx.css?v=121112000">
 <style>
 .pick{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:1000px){.pick{grid-template-columns:1fr 1fr}}
@@ -85,7 +85,59 @@
   <div class="wrap narrow">
     <div class="eyebrow">Step 3</div>
     <h2 class="sec">申し込む</h2>
-    <div class="ph-hold" style="background:#fff">（ここに今の申込フォームをそのまま入れます）</div>
+    <form class="cform" onsubmit="return false">
+      <p class="req-note"><span class="rq">必須</span> の項目は入力が必要です。</p>
+
+      <div class="fld"><label>体験するもの<span class="rq">必須</span></label>
+        <div class="opts">
+          <label><input type="radio" name="t-plan" value="club" checked> 長野のクラブ練習会（無料）</label>
+          <label><input type="radio" name="t-plan" value="me3"> ME-3 練習体験会（無料）</label>
+          <label><input type="radio" name="t-plan" value="personal"> 対面パーソナルレッスン（初回6,000円）</label>
+          <label><input type="radio" name="t-plan" value="online"> オンライン フォーム分析・個別指導（有料）</label>
+        </div>
+      </div>
+
+      <div class="fld" data-show="t-plan=personal|online"><label>見てほしいこと<span class="op">任意・複数OK</span></label>
+        <div class="opts">
+          <label><input type="checkbox"> 練習メニューの組み立て</label><label><input type="checkbox"> 走りのフォーム</label>
+          <label><input type="checkbox"> ペース配分・レース対策</label><label><input type="checkbox"> スピード・タイムが伸びない</label>
+          <label><input type="checkbox"> 故障・ケガの予防やケア</label><label><input type="checkbox"> その他</label>
+        </div>
+      </div>
+
+      <div class="fld two-col">
+        <div><label>参加希望日<span class="rq">必須</span></label><input type="text" placeholder="例：12/20（土）"><small class="hint">クラブ練習会・ME-3は上のカレンダーの日付から</small></div>
+        <div><label>第2希望日<span class="op">任意</span></label><input type="text" placeholder="例：12/27（土）"></div>
+      </div>
+
+      <div class="fld two-col">
+        <div><label>参加される方のお名前<span class="rq">必須</span></label><input type="text" placeholder="例：山田 太郎"></div>
+        <div><label>フリガナ<span class="rq">必須</span></label><input type="text" placeholder="例：ヤマダ タロウ"></div>
+      </div>
+
+      <div class="fld two-col">
+        <div><label>学年・区分<span class="rq">必須</span></label>
+          <select name="t-grade"><option value="">選択してください</option><option value="kid">小学生</option><option value="kid">中学生</option><option value="kid">高校生</option><option value="adult">大学生</option><option value="adult">一般</option></select></div>
+        <div data-show="t-grade=kid"><label>保護者のお名前<span class="rq">必須</span></label><input type="text" placeholder="例：山田 花子"></div>
+      </div>
+
+      <div class="fld two-col">
+        <div><label>メールアドレス<span class="rq">必須</span></label><input type="email" placeholder="例：your-email@example.com"></div>
+        <div><label>電話番号<span class="op">任意</span></label><input type="tel" placeholder="当日の連絡用"></div>
+      </div>
+
+      <div class="fld"><label>今の走力・目標<span class="op">任意</span></label>
+        <input type="text" placeholder="例：1500m 5分10秒／フル 3時間40分">
+      </div>
+
+      <div class="fld"><label>ご質問・ご要望<span class="op">任意</span></label>
+        <textarea rows="4" placeholder="ケガのこと、当日の持ち物など、気になることがあればご記入ください。"></textarea>
+      </div>
+
+      <label class="agree"><input type="checkbox"> <span><a href="https://sterling-squad.com/privacy-policy" target="_blank" style="text-decoration:underline">プライバシーポリシー</a>に同意する</span></label>
+      <div class="send"><button class="btn btn-y" type="submit">体験会に申し込む</button></div>
+      <p class="note" style="text-align:center">送信後、受付完了のメールが届きます。当日の集合場所・持ち物は、コーチからのご連絡でお知らせします。</p>
+    </form>
   </div>
 </section>
 
@@ -101,7 +153,7 @@
   </div>
 </section>
 </main>
-<script src="assets/mock.js?v=121111900"></script>
-<script src="assets/fx.js?v=121111900"></script>
+<script src="assets/mock.js?v=121112000"></script>
+<script src="assets/fx.js?v=121112000"></script>
 </body>
 </html>

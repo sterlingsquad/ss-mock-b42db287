@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【モック】入会申し込み｜Sterling Squad</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/mock.css?v=121112000">
+<link rel="stylesheet" href="assets/fx.css?v=121112000">
+<style>
+.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 28px}
+@media(max-width:640px){.flow3{grid-template-columns:1fr}}
+.flow3 div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px}
+.flow3 b{display:block;font-size:12px;color:var(--gold);letter-spacing:.1em}
+.cform h3.grp{font-size:15px;margin:28px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.cform h3.grp:first-of-type{margin-top:6px;padding-top:0;border:0}
+.cform .agree{justify-content:flex-start;margin:6px 0}
+</style>
+</head>
+<body data-prod="/application">
+<main>
+<section class="phero sm" style="background-image:url(https://sterling-squad.com/wp-content/uploads/2026/05/ME-3_saiko.jpg)">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">TOP</a> ＞ 入会申し込み</div>
+    <span class="kicker">APPLICATION</span>
+    <h1>入会申し込み</h1>
+    <p>Sterling Squadへの入会はこちらから。送信後、コーチから参加開始日とお支払い方法をメールでご案内します。</p>
+  </div>
+</section>
+
+<div class="p28" style="background:var(--y2)"><a href="trial.html"><span class="tg">入会特典</span><span><strong>体験会から1週間以内の入会で、初年度の年会費が無料</strong><br><span class="s">体験会の当日に入会すると初月の会費が半額（ME-3は対象外）</span></span><span class="go">体験会を見る →</span></a></div>
+
+<section class="bg" id="form">
+  <div class="wrap narrow">
+    <div class="flow3">
+      <div><b>STEP 1</b>このフォームを送信</div>
+      <div><b>STEP 2</b>参加開始日・お支払い方法のご案内メール</div>
+      <div><b>STEP 3</b>練習スタート</div>
+    </div>
+    <form class="cform" onsubmit="return false">
+      <p class="req-note"><span class="rq">必須</span> の項目は入力が必要です。料金は<a href="price.html" style="text-decoration:underline">クラス・料金一覧</a>をご確認ください。</p>
+
+      <h3 class="grp">1. 申し込むクラス</h3>
+      <div class="fld"><label>お申し込みクラス<span class="rq">必須</span></label>
+        <select name="a-plan">
+          <option value="">選択してください</option>
+          <optgroup label="長野"><option>小学生クラス</option><option>中学生 長距離クラス（PROJECT 2028）</option><option>中学生 短距離クラス</option><option value="running-start">ランニングスタートクラス（初心者〜サブ4.5）</option><option>一般クラス（サブ3〜サブ4）</option></optgroup>
+          <optgroup label="埼玉"><option>ME-3（彩湖）</option></optgroup>
+          <optgroup label="完全個別サポート"><option>完全個別サポート（長野）</option><option>完全個別サポート（東京近郊）</option><option>オンライン フォーム分析＆個別指導</option></optgroup>
+        </select>
+      </div>
+      <div class="fld two-col">
+        <div><label>体験会への参加<span class="rq">必須</span></label>
+          <div class="opts" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="a-trial" value="yes"> 参加した</label><label><input type="radio" name="a-trial" value="no" checked> していない</label></div></div>
+        <div data-show="a-trial=yes"><label>体験会の参加日<span class="rq">必須</span></label><input type="text" placeholder="例：12/13（土）"><small class="hint">入会特典の確認に使います</small></div>
+      </div>
+
+      <h3 class="grp">2. 参加される方</h3>
+      <div class="fld two-col">
+        <div><label>お名前<span class="rq">必須</span></label><input type="text" placeholder="例：山田 太郎"></div>
+        <div><label>フリガナ<span class="rq">必須</span></label><input type="text" placeholder="例：ヤマダ タロウ"></div>
+      </div>
+      <div class="fld two-col">
+        <div><label>生年月日<span class="rq">必須</span></label><input type="text" placeholder="例：2012-04-01"></div>
+        <div><label>性別<span class="rq">必須</span></label><select><option>選択してください</option><option>男性</option><option>女性</option><option>回答しない</option></select></div>
+      </div>
+      <div class="fld two-col">
+        <div><label>学年・ご職業<span class="rq">必須</span></label>
+          <select name="a-grade"><option value="">選択してください</option>
+            <optgroup label="小学生"><option value="kid">小学1年</option><option value="kid">小学2年</option><option value="kid">小学3年</option><option value="kid">小学4年</option><option value="kid">小学5年</option><option value="kid">小学6年</option></optgroup>
+            <optgroup label="中学生・高校生"><option value="kid">中学1年</option><option value="kid">中学2年</option><option value="kid">中学3年</option><option value="kid">高校1年</option><option value="kid">高校2年</option><option value="kid">高校3年</option></optgroup>
+            <optgroup label="大学生・一般"><option value="adult">大学生</option><option value="adult">一般</option></optgroup>
+          </select></div>
+        <div><label>陸上・ランニング歴<span class="rq">必須</span></label><select><option>選択してください</option><option>未経験</option><option>1年未満</option><option>1〜3年</option><option>3年以上</option></select></div>
+      </div>
+      <div class="fld two-col" data-show="a-grade=kid">
+        <div><label>学校名<span class="rq">必須</span></label><input type="text" placeholder="例：長野市立〇〇中学校"></div>
+        <div><label>保護者のお名前<span class="rq">必須</span></label><input type="text" placeholder="例：山田 花子"></div>
+      </div>
+
+      <h3 class="grp">3. ご連絡先</h3>
+      <div class="fld two-col">
+        <div><label>メールアドレス<span class="rq">必須</span></label><input type="email" placeholder="例：your-email@example.com"></div>
+        <div><label>電話番号<span class="rq">必須</span></label><input type="tel" placeholder="例：09012345678"></div>
+      </div>
+      <div class="fld"><label>ご住所<span class="rq">必須</span></label><input type="text" placeholder="例：〒380-0000 長野県長野市〇〇 1-2-3"></div>
+
+      <h3 class="grp">4. そのほか</h3>
+      <div class="fld"><label>目標<span class="op">任意</span></label><input type="text" placeholder="例：全中駅伝出場／長野マラソンでサブ4"></div>
+      <div class="fld"><label>Sterling Squadを知ったきっかけ<span class="op">任意</span></label>
+        <select><option>選択してください</option><option>Instagram・SNS</option><option>Google検索・コラム</option><option>友人・知人の紹介</option><option>学校・部活動</option><option>イベント・大会</option><option>その他</option></select></div>
+      <div class="fld"><label>ご質問・ご要望<span class="op">任意</span></label><textarea rows="4" placeholder="ケガの状態、参加できない曜日など、事前に伝えておきたいことがあればご記入ください。"></textarea></div>
+
+      <label class="agree"><input type="checkbox"> <span><a href="https://sterling-squad.com/regulation" target="_blank" style="text-decoration:underline">クラブ会員規約</a>に同意する</span></label>
+      <label class="agree"><input type="checkbox"> <span><a href="https://sterling-squad.com/privacy-policy" target="_blank" style="text-decoration:underline">プライバシーポリシー</a>に同意する</span></label>
+      <div class="send" style="margin-top:20px"><button class="btn btn-y" type="submit">入会を申し込む</button></div>
+      <p class="note" style="text-align:center">送信後、受付完了のメールが届きます。届かない場合は、迷惑メールフォルダもご確認ください。</p>
+    </form>
+    <p class="note">入会前に聞きたいことがある方は <a href="contact.html" style="text-decoration:underline">お問い合わせ</a> からどうぞ。</p>
+  </div>
+</section>
+</main>
+<script src="assets/mock.js?v=121112000"></script>
+<script src="assets/fx.js?v=121112000"></script>
+<script>
+// /application?plan=running-start で開くとランニングスタートクラスを選んだ状態にする（本番の動きと同じ）
+if (new URLSearchParams(location.search).get('plan') === 'running-start') document.querySelector('[name="a-plan"]').value = 'running-start';
+</script>
+</body>
+</html>

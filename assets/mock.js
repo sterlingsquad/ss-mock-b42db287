@@ -39,7 +39,7 @@
     '<a class="top" href="news.html">ニュース</a></nav>' +
     '<a class="btn btn-y cta" href="trial.html">無料体験会に申し込む</a>' +
     '<button class="burger" aria-label="メニュー" aria-expanded="false">☰</button></div></header>' +
-    '<nav class="spnav" aria-label="メニュー">' + sp + '<b>そのほか</b><a href="trial.html">体験会・申し込み</a><a href="coaches.html">コーチ紹介</a><a href="column.html">コラム</a><a href="news.html">ニュース</a><a class="btn btn-y" href="trial.html">無料体験会に申し込む</a></nav>';
+    '<nav class="spnav" aria-label="メニュー">' + sp + '<b>そのほか</b><a href="trial.html">体験会・申し込み</a><a href="coaches.html">コーチ紹介</a><a href="column.html">コラム</a><a href="news.html">ニュース</a><a href="application.html">入会申し込み</a><a href="contact.html">お問い合わせ</a><a class="btn btn-y" href="trial.html">無料体験会に申し込む</a></nav>';
 
   var footer =
     '<footer class="ft"><div class="wrap"><div class="fcols">' +
@@ -47,7 +47,7 @@
     '<p class="base"><b style="color:#fff">長野校</b><br>長野運動公園総合運動場（長野市吉田5丁目1-19）<br>BUENO sportsジム（長野市川中島町原1396-4）</p>' +
     '<p class="base"><b style="color:#fff">ME-3（埼玉）</b><br>彩湖・道満グリーンパーク（戸田市重瀬745）</p></div>' +
     '<div><h4>長野のクラス</h4><ul><li><a href="nagano.html">長野の陸上クラブ（総合）</a></li><li><a href="nagano.html#classes">小学生クラス</a></li><li><a href="' + LIVE + '/project2028">中学生 長距離クラス（PROJECT 2028）</a></li><li><a href="nagano.html#junior-sprint">中学生 短距離クラス</a></li><li><a href="class-start.html">ランニングスタートクラス</a></li><li><a href="class-general.html">一般クラス（サブ3〜4）</a></li></ul></div>' +
-    '<div><h4>そのほかのサービス</h4><ul><li><a href="me-3.html">ME-3（埼玉・彩湖）</a></li><li><a href="personal.html">完全個別サポート</a></li><li><a href="price.html">クラス・料金一覧</a></li><li><a href="trial.html">体験会・単発レッスン</a></li></ul></div>' +
+    '<div><h4>そのほかのサービス</h4><ul><li><a href="me-3.html">ME-3（埼玉・彩湖）</a></li><li><a href="personal.html">完全個別サポート</a></li><li><a href="price.html">クラス・料金一覧</a></li><li><a href="trial.html">体験会・単発レッスン</a></li><li><a href="application.html">入会申し込み</a></li></ul></div>' +
     '<div><h4>Sterling Squadについて</h4><ul><li><a href="coaches.html">コーチ紹介</a></li><li><a href="column.html">コラム</a></li><li><a href="news.html">ニュース</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="' + LIVE + '/regulation">クラブ会員規約</a></li><li><a href="' + LIVE + '/privacy-policy">プライバシーポリシー</a></li><li><a href="' + LIVE + '/legal">特定商取引法に基づく表記</a></li></ul></div>' +
     '</div><div class="copy">Copyright © STERLING SQUAD All Rights Reserved.</div></div></footer>' +
     '<div class="mbar"><a class="btn btn-y" href="trial.html">無料体験会</a><a class="btn btn-k" href="index.html#classes">クラスを探す</a></div>';
@@ -125,6 +125,19 @@
     }, { rootMargin: '-30% 0px -30% 0px' });
     document.querySelectorAll('.coach, .cprof').forEach(function (el) { cio.observe(el); });
   }
+
+  // フォームの条件付き表示（data-show="name=値1|値2"。本番は Conditional Fields for CF7 で同じ動きにする）
+  document.querySelectorAll('[data-show]').forEach(function (el) {
+    var m = el.dataset.show.split('='), vals = m[1].split('|');
+    var form = el.closest('form');
+    function upd() {
+      var on = Array.prototype.some.call(form.querySelectorAll('[name="' + m[0] + '"]'), function (i) {
+        return (i.type === 'radio' ? i.checked : true) && vals.indexOf(i.value) >= 0;
+      });
+      el.style.display = on ? '' : 'none';
+    }
+    form.addEventListener('change', upd); upd();
+  });
 
   // クラスの絞り込み（トップ）
   document.querySelectorAll('.chips button').forEach(function (b) {
