@@ -516,3 +516,20 @@ h1.phr,h2.phr{text-wrap:balance}
 .cform .send{text-align:center}
 .cform .send .btn{min-width:260px;border:0;font-size:16px;cursor:pointer}
 .cform .err{display:none;color:#c0392b;font-size:12px;font-weight:700;margin-top:6px}
+/* フォームを詰める：余白を減らし、入力欄は薄い色で「ここに書く」が一目でわかるようにする */
+.cform{padding:22px 24px}
+.cform .req-note{margin-bottom:12px}
+.cform .fld{margin-bottom:12px}
+.cform .fld label,.cform .fld>label{font-size:13px;margin-bottom:4px}
+.cform .two-col{gap:10px 14px}
+.cform input[type=text],.cform input[type=email],.cform input[type=tel],.cform select,.cform textarea{padding:9px 12px;font-size:15px;border-radius:8px;border-color:#c9c9c9;background:#fbfaf3}
+.cform input:focus,.cform select:focus,.cform textarea:focus{background:#fff}
+.cform input::placeholder,.cform textarea::placeholder{color:#aaa}
+.cform .opts{gap:6px}
+.cform .opts label{padding:7px 10px;font-size:14px;border-radius:8px}
+.cform .hint{margin-top:3px;font-size:11.5px}
+.cform h3.grp{margin:18px 0 10px;padding-top:12px;font-size:14px}
+.cform .agree{margin:4px 0 12px}
+.cform .send .btn{padding:13px 20px}
+@media(max-width:640px){.cform{padding:16px 14px}.cform input[type=text],.cform input[type=email],.cform input[type=tel],.cform select,.cform textarea{font-size:16px}}
+@media(max-width:640px){.cform .two-col.sm2{grid-template-columns:1fr 1fr}.cform .sm2 select{padding:9px 8px;font-size:15px}}
