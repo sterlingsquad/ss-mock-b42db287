@@ -5,15 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】体験会のご案内｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=121111111">
-<link rel="stylesheet" href="assets/fx.css?v=121111111">
+<link rel="stylesheet" href="assets/mock.css?v=121111133">
+<link rel="stylesheet" href="assets/fx.css?v=121111133">
 <style>
 .pick{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:1000px){.pick{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.pick{grid-template-columns:1fr}}
 .pick .card .free{display:inline-block;background:var(--y);font-weight:900;font-size:13px;border-radius:6px;padding:2px 10px;margin-bottom:8px;width:fit-content}
+/* 横並びのときはカード同士で行の高さを揃える（タイトルが2行になっても場所・料金の段がずれない） */
+@supports (grid-template-rows:subgrid){@media(min-width:641px){
+.pick{row-gap:0}
+.pick .card{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;margin-bottom:16px}
+.pick .card .in{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.pick .card .in>*{align-self:start}
+.pick .card .go{align-self:end}
+}}
 .pick .card .none{display:inline-block;background:var(--bg);color:var(--sub);font-weight:900;font-size:13px;border-radius:6px;padding:2px 10px;margin-bottom:8px;width:fit-content}
-.pick .card .yen s{display:block;font-size:12px;color:#999}
+.pick .card .yen .once{display:block;font-size:12px;font-weight:800;color:var(--gold)}
+.pick .card .yen s{color:#999;font-weight:400}
 .pick .card .paid{display:inline-block;background:var(--bg);font-weight:900;font-size:13px;border-radius:6px;padding:2px 10px;margin-bottom:8px;width:fit-content}
 .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;font-size:14px}
 @media(max-width:700px){.rules{grid-template-columns:1fr}}
@@ -51,7 +60,7 @@
         <span class="go">日程を見る ↓</span></div></a>
       <a class="card" href="#form" id="personal"><div class="band"><span class="area">長野</span><span class="area">東京近郊</span>1対1</div>
         <div class="in"><span class="paid">有料</span><h3>対面パーソナルレッスン</h3><p class="for">自分だけの課題をマンツーマンで見てほしい</p>
-        <ul class="spec"><li><span>場所</span>長野運動公園・BUENO sportsジム／代々木公園・皇居・国立競技場周辺 ほか</li><li class="yen"><span>料金</span><div><b>6,000円</b><small>（初回限定）</small><s>通常 12,000円／回</s></div></li></ul>
+        <ul class="spec"><li><span>場所</span>長野運動公園・BUENO sportsジム／代々木公園・皇居・国立競技場周辺 ほか</li><li class="yen"><span>料金</span><div><b>6,000円</b><small>／回</small><span class="once">初回限定　<s>通常 12,000円</s></span></div></li></ul>
         <span class="go">申し込む ↓</span></div></a>
       <a class="card" href="class-start.html" id="start"><div class="band"><span class="area">長野</span>初心者〜完走・サブ4.5</div>
         <div class="in"><span class="none">体験会なし</span><h3>ランニングスタートクラス</h3><p class="for">走り始めたばかり・まずは完走したい</p>
@@ -90,7 +99,7 @@
   </div>
 </section>
 </main>
-<script src="assets/mock.js?v=121111111"></script>
-<script src="assets/fx.js?v=121111111"></script>
+<script src="assets/mock.js?v=121111133"></script>
+<script src="assets/fx.js?v=121111133"></script>
 </body>
 </html>
