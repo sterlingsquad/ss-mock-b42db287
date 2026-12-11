@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】入会申し込み｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=121112100">
-<link rel="stylesheet" href="assets/fx.css?v=121112100">
+<link rel="stylesheet" href="assets/mock.css?v=121112200">
+<link rel="stylesheet" href="assets/fx.css?v=121112200">
 <style>
 .flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 28px}
 @media(max-width:640px){.flow3{grid-template-columns:1fr}}
@@ -73,10 +73,10 @@
           </select></div>
         <div><label>陸上・ランニング歴<span class="rq">必須</span></label><select><option>選択してください</option><option>未経験</option><option>1年未満</option><option>1〜3年</option><option>3年以上</option></select></div>
       </div>
-      <div class="fld" data-show="a-grade=kid"><label>学校名<span class="rq">必須</span></label><input type="text" placeholder="例：長野市立〇〇中学校"></div>
+      <div class="fld" data-show="a-grade=kid|"><label>学校名<span class="rq">必須</span></label><input type="text" placeholder="例：長野市立〇〇中学校"></div>
 
-      <div data-show="a-grade=kid">
-      <h3 class="grp">保護者の方</h3>
+      <div data-show="a-grade=kid|">
+      <h3 class="grp">保護者の方（小学生・中学生・高校生の場合）</h3>
       <p class="hint" style="margin:-6px 0 14px">小学生・中学生・高校生の方は、保護者の方の情報もご記入ください。会費のご案内や緊急時のご連絡に使います。</p>
       <div class="fld two-col">
         <div><label>保護者のお名前<span class="rq">必須</span></label><input type="text" placeholder="例：山田 花子"></div>
@@ -112,8 +112,8 @@
   </div>
 </section>
 </main>
-<script src="assets/mock.js?v=121112100"></script>
-<script src="assets/fx.js?v=121112100"></script>
+<script src="assets/mock.js?v=121112200"></script>
+<script src="assets/fx.js?v=121112200"></script>
 <script>
 // /application?plan=running-start で開くとランニングスタートクラスを選んだ状態にする（本番の動きと同じ）
 if (new URLSearchParams(location.search).get('plan') === 'running-start') document.querySelector('[name="a-plan"]').value = 'running-start';
