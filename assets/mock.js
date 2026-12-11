@@ -34,12 +34,12 @@
     '<a class="logo" href="index.html"><i></i>Sterling Squad</a>' +
     '<nav class="gnav" aria-label="メインメニュー"><div><a class="top" href="index.html#classes">クラスを探す ▾</a><div class="dd">' + dd + '</div></div>' +
     '<a class="top" href="price.html">料金</a>' +
-    '<a class="top" href="' + LIVE + '/staff">コーチ</a>' +
-    '<a class="top" href="' + LIVE + '/archives/category/%e3%82%b3%e3%83%a9%e3%83%a0">コラム</a>' +
-    '<a class="top" href="' + LIVE + '/news">ニュース</a></nav>' +
+    '<a class="top" href="coaches.html">コーチ</a>' +
+    '<a class="top" href="column.html">コラム</a>' +
+    '<a class="top" href="news.html">ニュース</a></nav>' +
     '<a class="btn btn-y cta" href="trial.html">無料体験会に申し込む</a>' +
     '<button class="burger" aria-label="メニュー">☰</button></div>' +
-    '<nav class="spnav">' + sp + '<b>そのほか</b><a href="trial.html">体験会・申し込み</a><a href="' + LIVE + '/staff">コーチ紹介</a><a href="' + LIVE + '/archives/category/%e3%82%b3%e3%83%a9%e3%83%a0">コラム</a><a href="' + LIVE + '/news">ニュース</a></nav></header>';
+    '<nav class="spnav">' + sp + '<b>そのほか</b><a href="trial.html">体験会・申し込み</a><a href="coaches.html">コーチ紹介</a><a href="column.html">コラム</a><a href="news.html">ニュース</a></nav></header>';
 
   var footer =
     '<footer class="ft"><div class="wrap"><div class="fcols">' +
@@ -48,7 +48,7 @@
     '<p class="base"><b style="color:#fff">ME-3（埼玉）</b><br>彩湖・道満グリーンパーク（戸田市重瀬745）</p></div>' +
     '<div><h4>長野のクラス</h4><ul><li><a href="nagano.html">長野の陸上クラブ（総合）</a></li><li><a href="nagano.html#classes">小学生クラス</a></li><li><a href="' + LIVE + '/project2028">中学生 長距離クラス（PROJECT 2028）</a></li><li><a href="nagano.html#junior-sprint">中学生 短距離クラス</a></li><li><a href="class-start.html">ランニングスタートクラス</a></li><li><a href="class-general.html">一般クラス（サブ3〜4）</a></li></ul></div>' +
     '<div><h4>そのほかのサービス</h4><ul><li><a href="me-3.html">ME-3（埼玉・彩湖）</a></li><li><a href="personal.html">完全個別サポート</a></li><li><a href="price.html">クラス・料金一覧</a></li><li><a href="trial.html">体験会・単発レッスン</a></li></ul></div>' +
-    '<div><h4>Sterling Squadについて</h4><ul><li><a href="' + LIVE + '/staff">コーチ紹介</a></li><li><a href="' + LIVE + '/archives/category/%e3%82%b3%e3%83%a9%e3%83%a0">コラム</a></li><li><a href="' + LIVE + '/news">ニュース</a></li><li><a href="' + LIVE + '/contact">お問い合わせ</a></li><li><a href="' + LIVE + '/regulation">クラブ会員規約</a></li><li><a href="' + LIVE + '/privacy-policy">プライバシーポリシー</a></li><li><a href="' + LIVE + '/legal">特定商取引法に基づく表記</a></li></ul></div>' +
+    '<div><h4>Sterling Squadについて</h4><ul><li><a href="coaches.html">コーチ紹介</a></li><li><a href="column.html">コラム</a></li><li><a href="news.html">ニュース</a></li><li><a href="' + LIVE + '/contact">お問い合わせ</a></li><li><a href="' + LIVE + '/regulation">クラブ会員規約</a></li><li><a href="' + LIVE + '/privacy-policy">プライバシーポリシー</a></li><li><a href="' + LIVE + '/legal">特定商取引法に基づく表記</a></li></ul></div>' +
     '</div><div class="copy">Copyright © STERLING SQUAD All Rights Reserved.</div></div></footer>' +
     '<div class="mbar"><a class="btn btn-y" href="trial.html">無料体験会</a><a class="btn btn-k" href="index.html#classes">クラスを探す</a></div>';
 
@@ -95,7 +95,8 @@
       while ((n = w.nextNode())) nodes.push(n);
       nodes.forEach(function (t) {
         var parts = Array.from(seg.segment(t.data), function (s) { return s.segment; });
-        t.data = parts.map(function (p, i) { return i && ok(parts[i - 1], p) ? '​' + p : p; }).join('');
+        // 「｜」の直前では改行しない（行頭に｜が来ないように）
+        t.data = parts.map(function (p, i) { return i && ok(parts[i - 1], p) ? '​' + p : p; }).join('').replace(/(\S)\u200b?([｜|])/g, '$1\u2060$2');
       });
     });
   }
