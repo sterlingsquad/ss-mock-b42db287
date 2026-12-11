@@ -304,3 +304,15 @@ section.tight{padding:48px 0}
   .finder .ccg:not(:has(.cc:not(.dim))){display:none}
 }
 .ccg-h{flex-wrap:wrap}.ccg-h small{white-space:nowrap}
+/* 見出し・ラベルは文節で改行（mock.jsが区切り位置を入れる） */
+.phr{word-break:keep-all;overflow-wrap:anywhere}
+h1.phr,h2.phr{text-wrap:balance}
+.card .go{text-decoration:none}
+@media(max-width:600px){.facts b{font-size:14px;line-height:1.5}}
+.news li a{text-decoration:none;font-weight:700;color:var(--ink);transition:color .2s}
+.news li a:hover{color:var(--gold)}
+@media(max-width:600px){.news li{flex-wrap:wrap;gap:6px 10px}.news li a{flex-basis:100%}}
+/* 2枚だけの段は2列（空き枠を作らない） */
+@media(min-width:701px){.grid.g2{grid-template-columns:repeat(2,1fr)}}
+/* 料金行：行ごとに列幅がずれないよう固定 */
+@media(min-width:701px){.prow{grid-template-columns:220px 1fr 150px}.prow .yen{justify-self:end}.prow .tiers{grid-column:2/-1;justify-content:flex-end}}

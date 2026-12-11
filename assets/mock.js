@@ -76,6 +76,30 @@
   document.body.insertAdjacentHTML('afterbegin', header);
   document.body.insertAdjacentHTML('beforeend', footer);
 
+  // 見出しなどを文節で改行する（「そのま／ま」のような変な位置で折り返さない）
+  // 区切ってよい位置にだけ幅ゼロの空白を入れ、CSSの word-break:keep-all と組み合わせる
+  if (window.Intl && Intl.Segmenter) {
+    var seg = new Intl.Segmenter('ja', { granularity: 'word' });
+    var HIRA = /^[ぁ-ゟ]+$/, KATA = /^[゠-ヿ]+$/;
+    var AFTER = /[、。・！？!?）」』／｜,)\s]$/, BEFORE = /^[（「『(]/, NOHEAD = /^[ーぁぃぅぇぉっゃゅょァィゥェォッャュョ、。・！？!?）」』／｜,)〜～]/;
+    var ok = function (a, b) {
+      if (NOHEAD.test(b) || /[（「『(]$/.test(a)) return false;
+      if (AFTER.test(a) || BEFORE.test(b)) return true;
+      if (/[ぁ-ゟ]$/.test(a) && !HIRA.test(b)) return true;
+      return KATA.test(a) && KATA.test(b) && a.length > 2 && b.length > 2;
+    };
+    var PHRASE = 'h1,h2,h3,h4,summary,.checks li,.facts b,.for,.nm,.role,.p28 strong,.cross b,.cross small,.btn,.step h3,.feat b,.cc .t,.kicker';
+    document.querySelectorAll(PHRASE).forEach(function (el) {
+      el.classList.add('phr');
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, nodes = [];
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        var parts = Array.from(seg.segment(t.data), function (s) { return s.segment; });
+        t.data = parts.map(function (p, i) { return i && ok(parts[i - 1], p) ? '​' + p : p; }).join('');
+      });
+    });
+  }
+
   document.querySelector('.burger').addEventListener('click', function () {
     document.querySelector('.spnav').classList.toggle('open');
   });
