@@ -41,10 +41,14 @@ section.tight{padding:48px 0}
 .dd a:hover{background:var(--bg)}
 .hd .cta{margin-left:8px;padding:10px 18px;font-size:14px}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
-.spnav{display:none;border-top:1px solid var(--line);background:#fff;padding:10px 20px 20px}
-.spnav.open{display:block}
-.spnav b{display:block;font-size:11px;letter-spacing:.14em;color:var(--gold);margin:12px 0 4px}
-.spnav a{display:block;padding:9px 0;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line);font-size:15px}
+/* スマホのメニュー：ヘッダーの下から画面いっぱいに開く。2列にしてスクロールせずに全部見える長さにする */
+.spnav{display:none;position:fixed;left:0;right:0;bottom:0;top:var(--hdb,68px);z-index:70;background:#fff;padding:6px 20px 24px;overflow-y:auto;overscroll-behavior:contain;grid-template-columns:1fr 1fr;column-gap:14px;align-content:start}
+.spnav.open{display:grid}
+.spnav b{grid-column:1/-1;font-size:11px;letter-spacing:.14em;color:var(--gold);margin:14px 0 2px}
+.spnav a{display:flex;align-items:center;min-height:44px;padding:6px 0;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}
+.spnav a.btn{grid-column:1/-1;justify-content:center;border:0;margin-top:22px;font-size:15px}
+body.nav-open{overflow:hidden}
+body.nav-open .mbar{display:none}
 @media(max-width:960px){.gnav,.hd .cta{display:none}.burger{display:block}}
 
 /* ---- page hero（下層ページ共通） ---- */

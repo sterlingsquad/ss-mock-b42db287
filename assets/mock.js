@@ -38,8 +38,8 @@
     '<a class="top" href="column.html">コラム</a>' +
     '<a class="top" href="news.html">ニュース</a></nav>' +
     '<a class="btn btn-y cta" href="trial.html">無料体験会に申し込む</a>' +
-    '<button class="burger" aria-label="メニュー">☰</button></div>' +
-    '<nav class="spnav">' + sp + '<b>そのほか</b><a href="trial.html">体験会・申し込み</a><a href="coaches.html">コーチ紹介</a><a href="column.html">コラム</a><a href="news.html">ニュース</a></nav></header>';
+    '<button class="burger" aria-label="メニュー" aria-expanded="false">☰</button></div></header>' +
+    '<nav class="spnav" aria-label="メニュー">' + sp + '<b>そのほか</b><a href="trial.html">体験会・申し込み</a><a href="coaches.html">コーチ紹介</a><a href="column.html">コラム</a><a href="news.html">ニュース</a><a class="btn btn-y" href="trial.html">無料体験会に申し込む</a></nav>';
 
   var footer =
     '<footer class="ft"><div class="wrap"><div class="fcols">' +
@@ -101,9 +101,30 @@
     });
   }
 
-  document.querySelector('.burger').addEventListener('click', function () {
-    document.querySelector('.spnav').classList.toggle('open');
-  });
+  // スマホのメニュー：開いている間はページをスクロールさせない。ボタンは ☰ ⇄ ✕
+  var burger = document.querySelector('.burger'), spnav = document.querySelector('.spnav');
+  function setNav(open) {
+    if (open) {
+      // ヘッダーが隠れかけていても必ず出し、その下からメニューを開く
+      var hd = document.querySelector('.hd'), note = document.querySelector('.mock-note');
+      hd.classList.remove('fx-hide');
+      document.documentElement.style.setProperty('--hdb', Math.max(0, note ? note.getBoundingClientRect().bottom : 0) + hd.offsetHeight + 'px');
+    }
+    spnav.classList.toggle('open', open);
+    document.body.classList.toggle('nav-open', open);
+    burger.textContent = open ? '✕' : '☰';
+    burger.setAttribute('aria-expanded', open);
+  }
+  burger.addEventListener('click', function () { setNav(!spnav.classList.contains('open')); });
+  spnav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+
+  // スマホ（ホバーできない端末）では、コーチの写真が画面の中ほどに来たらカラーにする
+  if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('fx-color', e.isIntersecting); });
+    }, { rootMargin: '-30% 0px -30% 0px' });
+    document.querySelectorAll('.coach, .cprof').forEach(function (el) { cio.observe(el); });
+  }
 
   // クラスの絞り込み（トップ）
   document.querySelectorAll('.chips button').forEach(function (b) {

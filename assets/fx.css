@@ -53,6 +53,8 @@ h2.sec.fx-in::after{transform:scaleX(1)}
 /* コーチ写真：白黒→ホバーでカラー */
 .coach .ph{filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .6s}
 .coach:hover .ph{filter:none;transform:scale(1.03)}
+/* スマホ（ホバーなし）は画面の中ほどに来たらカラーにする */
+.coach.fx-color .ph,.cprof.fx-color .ph{filter:none}
 
 /* ---- 下層ページの背景を少しだけ視差で動かす ---- */
 .phero .fx-bg{animation:none;transform:translateY(var(--py,0))}
