@@ -90,6 +90,7 @@
     };
     var PHRASE = 'h1,h2,h3,h4,summary,.checks li,.facts b,.for,.nm,.role,.p28 strong,.cross b,.cross small,.btn,.step h3,.feat b,.cc .t,.kicker';
     document.querySelectorAll(PHRASE).forEach(function (el) {
+      if (el.closest('.ss27-legacy')) return; // 旧デザインの本文はそのまま
       el.classList.add('phr');
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, nodes = [];
       while ((n = w.nextNode())) nodes.push(n);
@@ -123,7 +124,7 @@
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle('fx-color', e.isIntersecting); });
     }, { rootMargin: '-30% 0px -30% 0px' });
-    document.querySelectorAll('.coach, .cprof').forEach(function (el) { cio.observe(el); });
+    document.querySelectorAll('.coach, .cprof').forEach(function (el) { if (!el.closest('.ss27-legacy')) cio.observe(el); });
   }
 
   // フォームの条件付き表示（本番は Conditional Fields for CF7 で同じ動きにする）

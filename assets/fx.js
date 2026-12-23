@@ -3,7 +3,9 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- ヒーロー：背景を別レイヤーにしてゆっくり寄せる／見出しを1行ずつ出す ----
-  document.querySelectorAll('.hero, .phero').forEach(function (h) {
+  // 旧デザインのまま残すページの本文（.ss27-legacy）には演出をかけない
+  var notLegacy = function (el) { return !el.closest('.ss27-legacy'); };
+  Array.prototype.filter.call(document.querySelectorAll('.hero, .phero'), notLegacy).forEach(function (h) {
     var bg = document.createElement('div');
     bg.className = 'fx-bg';
     bg.style.backgroundImage = getComputedStyle(h).backgroundImage;
@@ -24,7 +26,7 @@
 
   // ---- スクロールで表示（よく使う部品に自動で付ける。並んでいる物は少しずつ遅らせる） ----
   var SEL = 'h2.sec, .lead, .cc, .card, .wcard, .coach, .voice, .step, .feat > div, .faq details, .prow, .spec-t, .checks li, .two .img, .cross a, .news li, .guide > div, .mee > div, .combo > div, .pace > div';
-  var items = document.querySelectorAll(SEL);
+  var items = Array.prototype.filter.call(document.querySelectorAll(SEL), notLegacy);
   items.forEach(function (el) {
     el.classList.add('fx-r');
     var sib = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(SEL); });
