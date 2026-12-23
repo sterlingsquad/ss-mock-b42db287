@@ -133,7 +133,10 @@
     function hit(cond) {
       var m = cond.split('='), vals = m[1].split('|');
       return Array.prototype.some.call(form.querySelectorAll('[name="' + m[0] + '"]'), function (i) {
-        return (i.type === 'radio' ? i.checked : true) && vals.indexOf(i.value) >= 0;
+        // 「^」で始まる値は前方一致（フォームの値が長い選択肢名そのままのため）
+        return (i.type === 'radio' ? i.checked : true) && vals.some(function (x) {
+          return x.charAt(0) === '^' ? i.value.indexOf(x.slice(1)) === 0 : x === i.value;
+        });
       });
     }
     function upd() {
