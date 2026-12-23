@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】入会申し込み｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=122313000">
-<link rel="stylesheet" href="assets/fx.css?v=122313000">
+<link rel="stylesheet" href="assets/mock.css?v=122314000">
+<link rel="stylesheet" href="assets/fx.css?v=122314000">
 <style>
 .flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
 @media(max-width:640px){.flow3{grid-template-columns:1fr;gap:4px}.flow3 div{display:flex;gap:10px;align-items:center}}
@@ -113,7 +113,8 @@
         <select><option>選択</option><option>Instagram・SNS</option><option>Google検索・コラム</option><option>友人・知人の紹介</option><option>学校・部活動</option><option>イベント・大会</option><option>その他</option></select></div>
       <div class="fld"><label>ご質問・ご要望<span class="op">任意</span></label><textarea rows="3" placeholder="ケガの状態、参加できない曜日など、事前に伝えておきたいことがあればご記入ください。"></textarea></div>
 
-      <label class="agree"><input type="checkbox"> <span><a href="https://sterling-squad.com/regulation" target="_blank" style="text-decoration:underline">クラブ会員規約</a>に同意する</span></label>
+      <label class="agree" data-show="a-plan=|elem|jh-long|jh-sprint|running-start|general|p-nagano|p-tokyo"><input type="checkbox"> <span><a href="https://sterling-squad.com/regulation" target="_blank" style="text-decoration:underline">Sterling Squad クラブ会員規約</a>に同意する</span></label>
+      <label class="agree" data-show="a-plan=me3"><input type="checkbox"> <span><a href="https://sterling-squad.com/me-3-regulation" target="_blank" style="text-decoration:underline">ME-3 会員規約</a>に同意する</span></label>
       <label class="agree"><input type="checkbox"> <span><a href="https://sterling-squad.com/privacy-policy" target="_blank" style="text-decoration:underline">プライバシーポリシー</a>に同意する</span></label>
       <div class="send" style="margin-top:20px"><button class="btn btn-y" type="submit">入会を申し込む</button></div>
       <p class="note" style="text-align:center">送信後、受付完了のメールが届きます。届かない場合は、迷惑メールフォルダもご確認ください。</p>
@@ -122,8 +123,8 @@
   </div>
 </section>
 </main>
-<script src="assets/mock.js?v=122313000"></script>
-<script src="assets/fx.js?v=122313000"></script>
+<script src="assets/mock.js?v=122314000"></script>
+<script src="assets/fx.js?v=122314000"></script>
 <script>
 // /application?plan=running-start で開くとランニングスタートクラスを選んだ状態にする（本番の動きと同じ）
 if (new URLSearchParams(location.search).get('plan') === 'running-start') { var ap = document.querySelector('[name="a-plan"]'); ap.value = 'running-start'; ap.dispatchEvent(new Event('change', { bubbles: true })); }
