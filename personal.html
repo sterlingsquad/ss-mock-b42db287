@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】完全個別ランニングサポート｜長野・東京・埼玉対応｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=122312000">
-<link rel="stylesheet" href="assets/fx.css?v=122312000">
+<link rel="stylesheet" href="assets/mock.css?v=122313000">
+<link rel="stylesheet" href="assets/fx.css?v=122313000">
 <style>
 .combo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:800px){.combo{grid-template-columns:1fr}}
@@ -158,9 +158,10 @@
     { id: 'online', name: 'フォーム分析＆オンライン指導', sub: '60分', price: 8000, unit: '回' },
     { id: 'menu', name: '練習メニュー作成', sub: '毎月', price: 6000, unit: '月', max: 1 },
     { id: 'club', name: 'クラブ練習会', sub: '長野・ME-3', price: 8000, unit: '月', max: 1 },
+    { id: 'start', name: 'ランニングスタートクラス', sub: '長野・初心者〜サブ4.5', price: 6000, unit: '月', max: 1 },
     { id: 'line', name: 'LINEでの質問・相談', sub: '基本付帯', price: 0, unit: '月', max: 1, fixed: true }
   ];
-  var st = { cat: 'general', n: { face: 0, online: 0, menu: 1, club: 0, line: 1 } };
+  var st = { cat: 'general', n: { face: 0, online: 0, menu: 1, club: 0, start: 0, line: 1 } };
   var yen = function (v) { return v.toLocaleString('ja-JP'); };
   var $items = root.querySelector('[data-items]'), $total = root.querySelector('[data-total]'), $rows = root.querySelector('[data-rows]');
   root.querySelector('[data-cat]').addEventListener('click', function (e) {
@@ -176,7 +177,7 @@
     render();
   });
   function render() {
-    ITEMS[3].price = CLUB[st.cat];
+    ITEMS.forEach(function (it) { if (it.id === 'club') it.price = CLUB[st.cat]; });
     var sub = 0, rows = [];
     $items.innerHTML = ITEMS.map(function (it) {
       var n = st.n[it.id], on = n > 0;
@@ -198,7 +199,7 @@
   render();
 })();
 </script>
-<script src="assets/mock.js?v=122312000"></script>
-<script src="assets/fx.js?v=122312000"></script>
+<script src="assets/mock.js?v=122313000"></script>
+<script src="assets/fx.js?v=122313000"></script>
 </body>
 </html>

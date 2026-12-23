@@ -31,7 +31,7 @@
   var header =
     '<div class="mock-note">モック（確認用）— 本番には未反映｜反映先: <a href="' + LIVE + prod + '" target="_blank">' + LIVE.replace('https://', '') + prod + '</a></div>' +
     '<header class="hd"><div class="wrap">' +
-    '<a class="logo" href="index.html"><i></i>Sterling Squad</a>' +
+    '<a class="logo" href="index.html"><img src="assets/img/logo-dark.png" alt="Sterling Squad" width="223" height="46"></a>' +
     '<nav class="gnav" aria-label="メインメニュー"><div><a class="top" href="index.html#classes">クラスを探す ▾</a><div class="dd">' + dd + '</div></div>' +
     '<a class="top" href="price.html">料金</a>' +
     '<a class="top" href="coaches.html">コーチ</a>' +
@@ -43,7 +43,7 @@
 
   var footer =
     '<footer class="ft"><div class="wrap"><div class="fcols">' +
-    '<div><h4>STERLING SQUAD</h4><p class="base">長野・埼玉・東京のランニングクラブ。運営：株式会社BUENO sports</p>' +
+    '<div><img class="flogo" src="assets/img/logo-light.png" alt="Sterling Squad" width="196" height="40"><p class="base">長野・埼玉・東京のランニングクラブ。運営：株式会社BUENO sports</p>' +
     '<p class="base"><b style="color:#fff">長野校</b><br>長野運動公園総合運動場（長野市吉田5丁目1-19）<br>BUENO sportsジム（長野市川中島町原1396-4）</p>' +
     '<p class="base"><b style="color:#fff">ME-3（埼玉）</b><br>彩湖・道満グリーンパーク（戸田市重瀬745）</p></div>' +
     '<div><h4>長野のクラス</h4><ul><li><a href="nagano.html">長野の陸上クラブ（総合）</a></li><li><a href="nagano.html#classes">小学生クラス</a></li><li><a href="' + LIVE + '/project2028">中学生 長距離クラス（PROJECT 2028）</a></li><li><a href="nagano.html#junior-sprint">中学生 短距離クラス</a></li><li><a href="class-start.html">ランニングスタートクラス</a></li><li><a href="class-general.html">一般クラス（サブ3〜4）</a></li></ul></div>' +

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】入会申し込み｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=122312000">
-<link rel="stylesheet" href="assets/fx.css?v=122312000">
+<link rel="stylesheet" href="assets/mock.css?v=122313000">
+<link rel="stylesheet" href="assets/fx.css?v=122313000">
 <style>
 .flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
 @media(max-width:640px){.flow3{grid-template-columns:1fr;gap:4px}.flow3 div{display:flex;gap:10px;align-items:center}}
@@ -97,7 +97,17 @@
       <div class="fld"><label>電話番号<span class="rq">必須</span></label><input type="tel" placeholder="例：09012345678"></div>
       <div class="fld"><label>ご住所<span class="rq">必須</span></label><input type="text" placeholder="例：〒380-0000 長野県長野市〇〇 1-2-3"></div>
 
-      <h3 class="grp">4. そのほか</h3>
+      <h3 class="grp">4. 会費のお支払い</h3>
+      <div class="fld"><label>お支払い方法<span class="rq">必須</span></label>
+        <div class="opts">
+          <label><input type="radio" name="a-pay" value="cash"> 現金</label>
+          <label><input type="radio" name="a-pay" value="online"> オンライン決済</label>
+          <label><input type="radio" name="a-pay" value="bank"> 銀行振込</label>
+          <label><input type="radio" name="a-pay" value="mirai"> みらいハッ！ケンポイント</label>
+        </div>
+      </div>
+
+      <h3 class="grp">5. そのほか</h3>
       <div class="fld"><label>目標<span class="op">任意</span></label><input type="text" placeholder="例：全中駅伝出場／長野マラソンでサブ4"></div>
       <div class="fld"><label>Sterling Squadを知ったきっかけ<span class="op">任意</span></label>
         <select><option>選択</option><option>Instagram・SNS</option><option>Google検索・コラム</option><option>友人・知人の紹介</option><option>学校・部活動</option><option>イベント・大会</option><option>その他</option></select></div>
@@ -112,8 +122,8 @@
   </div>
 </section>
 </main>
-<script src="assets/mock.js?v=122312000"></script>
-<script src="assets/fx.js?v=122312000"></script>
+<script src="assets/mock.js?v=122313000"></script>
+<script src="assets/fx.js?v=122313000"></script>
 <script>
 // /application?plan=running-start で開くとランニングスタートクラスを選んだ状態にする（本番の動きと同じ）
 if (new URLSearchParams(location.search).get('plan') === 'running-start') { var ap = document.querySelector('[name="a-plan"]'); ap.value = 'running-start'; ap.dispatchEvent(new Event('change', { bubbles: true })); }
