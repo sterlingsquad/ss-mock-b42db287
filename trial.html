@@ -62,7 +62,7 @@
         <span class="go">日程を見る ↓</span></div></a>
       <a class="card" href="#form" id="personal"><div class="band"><span class="area">長野</span><span class="area">東京近郊</span>1対1</div>
         <div class="in"><span class="paid">有料</span><h3>対面パーソナルレッスン</h3><p class="for">自分だけの課題をマンツーマンで見てほしい</p>
-        <ul class="spec"><li><span>場所</span><div>長野・東京近郊など<em class="nw">（要問い合わせ）</em></div></li><li><span>日程</span>ご希望の日時で調整</li><li class="yen"><span>料金</span><div><b>6,000円</b><small>／回</small><span class="once">初回限定　<s>通常 12,000円</s></span><span class="once">別途、指名料 1,000円</span></div></li></ul>
+        <ul class="spec"><li><span>場所</span><div>長野 または 東京近郊</div></li><li><span>日程</span>ご希望の日時で調整</li><li class="yen"><span>料金</span><div><b>6,000円</b><small>／回</small><span class="once">初回限定　<s>通常 12,000円</s></span><span class="once">コーチ指名時のみ 指名料 1,000円</span></div></li></ul>
         <span class="go">申し込む ↓</span></div></a>
       <a class="card" href="class-start.html" id="start"><div class="band"><span class="area">長野</span>初心者〜完走・サブ4.5</div>
         <div class="in"><span class="none">体験会なし</span><h3>ランニングスタートクラス</h3><p class="for">走り始めたばかり・まずは完走したい</p>
@@ -106,6 +106,14 @@
           <label><input type="checkbox"> 故障・ケガの予防やケア</label><label><input type="checkbox"> その他</label>
         </div>
       </div>
+      <div class="fld" data-show="t-plan=personal"><label>レッスンの場所<span class="rq">必須</span></label>
+        <div class="opts" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="t-area" value="nagano"> 長野</label><label><input type="radio" name="t-area" value="tokyo"> 東京近郊</label></div></div>
+      <div class="fld" data-show="t-plan=personal&t-area=nagano"><label>コーチの指名<span class="rq">必須</span></label>
+        <div class="opts" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="t-coach-n"> 指名しない</label><label><input type="radio" name="t-coach-n"> 森田 歩希</label><label><input type="radio" name="t-coach-n"> 吉澤 和宏</label></div>
+        <small class="hint">コーチを指名した場合のみ、指名料1,000円がかかります（初回の体験レッスンも同じです）。</small></div>
+      <div class="fld" data-show="t-plan=personal&t-area=tokyo"><label>コーチの指名<span class="rq">必須</span></label>
+        <div class="opts" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="t-coach-t"> 指名しない</label><label><input type="radio" name="t-coach-t"> 森田 歩希</label><label><input type="radio" name="t-coach-t"> 吉澤 和宏</label><label><input type="radio" name="t-coach-t"> 金子 元気</label></div>
+        <small class="hint">コーチを指名した場合のみ、指名料1,000円がかかります（初回の体験レッスンも同じです）。</small></div>
 
       <div class="fld two-col sm2">
         <div><label>参加希望日<span class="rq">必須</span></label><input type="text" placeholder="12/20（土）"><small class="hint">クラスの体験会は、上のカレンダーの日付から</small></div>
