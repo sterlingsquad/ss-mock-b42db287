@@ -43,7 +43,7 @@
 
   var footer =
     '<footer class="ft"><div class="wrap"><div class="fcols">' +
-    '<div><img class="flogo" src="assets/img/logo-light.png" alt="Sterling Squad" width="196" height="40"><p class="base">長野・埼玉・東京のランニングクラブ。運営：株式会社BUENO sports</p>' +
+    '<div><img class="flogo" src="assets/img/logo-light.png" alt="Sterling Squad" width="196" height="40"><p class="base">長野・埼玉・東京のランニングクラブ。運営：株式会社BUENO sports</p><div class="fsns"><a href="https://www.instagram.com/sterlingsquad_running/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://note.com/sterling_squad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor"/><path d="M7.5 17V9.2c0-.7.5-1.2 1.2-1.2h4.6c1.8 0 3.2 1.4 3.2 3.2V17" fill="none" stroke="#0b0b0b" stroke-width="2"/></svg>note</a></div>' +
     '<p class="base"><b style="color:#fff">長野校</b><br>長野運動公園総合運動場（長野市吉田5丁目1-19）<br>BUENO sportsジム（長野市川中島町原1396-4）</p>' +
     '<p class="base"><b style="color:#fff">ME-3（埼玉）</b><br>彩湖・道満グリーンパーク（戸田市重瀬745）</p></div>' +
     '<div><h4>長野のクラス</h4><ul><li><a href="nagano.html">長野の陸上クラブ（総合）</a></li><li><a href="nagano.html#classes">小学生クラス</a></li><li><a href="' + LIVE + '/project2028">中学生 長距離クラス（PROJECT 2028）</a></li><li><a href="nagano.html#junior-sprint">中学生 短距離クラス</a></li><li><a href="class-start.html">ランニングスタートクラス</a></li><li><a href="class-general.html">一般クラス（サブ3〜4）</a></li></ul></div>' +

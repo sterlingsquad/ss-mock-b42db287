@@ -589,3 +589,14 @@ h1.phr,h2.phr{text-wrap:balance}
 .cform .wpcf7-spinner{display:block;margin:8px auto 0}
 .cform .wpcf7-response-output{margin:14px 0 0!important;border-radius:10px;padding:10px 14px!important;font-size:14px}
 .cform .opts:has(>.wpcf7-form-control-wrap){display:block}
+/* SNS（Instagram・note）へのフォロー導線 */
+.fsns{display:flex;gap:8px;margin:12px 0 4px}
+.fsns a{display:inline-flex;align-items:center;gap:6px;border:1px solid #444;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:#fff;text-decoration:none}
+.fsns a:hover{border-color:var(--y);color:var(--y)}
+.follow{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:28px 0;background:#fff}
+.follow b{font-size:16px}.follow p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.follow .fbtn{display:flex;gap:8px;flex:none}
+.follow .fbtn a{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;text-decoration:none;color:#fff}
+.follow .fbtn .ig{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)}
+.follow .fbtn .nt{background:#0b0b0b}
+@media(max-width:640px){.follow{flex-direction:column;align-items:stretch}.follow .fbtn a{flex:1;justify-content:center}}
