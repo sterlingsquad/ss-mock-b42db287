@@ -533,3 +533,40 @@ h1.phr,h2.phr{text-wrap:balance}
 .cform .send .btn{padding:13px 20px}
 @media(max-width:640px){.cform{padding:16px 14px}.cform input[type=text],.cform input[type=email],.cform input[type=tel],.cform select,.cform textarea{font-size:16px}}
 @media(max-width:640px){.cform .two-col.sm2{grid-template-columns:1fr 1fr}.cform .sm2 select{padding:9px 8px;font-size:15px}}
+/* 料金シミュレーション（完全個別サポート） */
+.psim{margin-top:28px;background:var(--ink);color:#fff;border-radius:22px;overflow:hidden}
+.psim-hd{padding:26px 28px 6px}
+.psim-tag{display:inline-block;background:var(--y);color:var(--ink);font-size:11px;font-weight:900;letter-spacing:.16em;border-radius:5px;padding:2px 8px}
+.psim-hd h3{margin:10px 0 4px;font-size:24px}
+.psim-hd p{margin:0;color:#aaa;font-size:14px}
+.psim-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding:18px 28px 28px}
+@media(max-width:760px){.psim-body{grid-template-columns:minmax(0,1fr);padding:14px 16px 18px}.psim-hd{padding:22px 16px 4px}}
+.psim-lbl{font-size:11px;font-weight:800;letter-spacing:.14em;color:#999;margin:14px 0 8px}
+.psim-lbl:first-child{margin-top:0}
+.psim-seg{display:grid;grid-template-columns:repeat(4,1fr);background:#1f1f1f;border-radius:12px;padding:4px;gap:4px}
+.psim-seg button{border:0;background:none;color:#ccc;font:inherit;font-weight:800;font-size:14px;padding:9px 0;border-radius:9px;cursor:pointer}
+.psim-seg button.on{background:var(--y);color:var(--ink)}
+.psim-items{display:grid;gap:8px}
+.psim-it{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;padding:12px 14px;transition:border-color .2s,background .2s}
+.psim-it.on{border-color:var(--y);background:#221f10}
+.psim-it b{display:block;font-size:15px}
+.psim-it small{color:#999;font-size:12px}
+.psim-step{display:flex;align-items:center;gap:10px;flex:none}
+.psim-step button{width:34px;height:34px;border-radius:50%;border:1px solid #444;background:#111;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.psim-step button:not(:disabled):hover{border-color:var(--y);color:var(--y)}
+.psim-step button:disabled{opacity:.3;cursor:default}
+.psim-step b{min-width:1.2em;text-align:center;font-size:17px}
+.psim-tg{flex:none;width:52px;height:30px;border-radius:30px;border:0;background:#3a3a3a;position:relative;cursor:pointer;transition:background .2s}
+.psim-tg i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.psim-tg.on{background:var(--y)}.psim-tg.on i{transform:translateX(22px)}
+.psim-inc{flex:none;font-size:12px;font-weight:800;color:var(--y);border:1px solid var(--y);border-radius:6px;padding:2px 8px}
+.psim-sum{background:#fff;color:var(--ink);border-radius:18px;padding:20px;align-self:start;position:sticky;top:90px}
+.psim-sum .psim-lbl{color:var(--sub);margin-top:0}
+.psim-total{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.psim-total b{font-size:44px;font-weight:900;letter-spacing:-.01em;line-height:1.1}
+.psim-total span{font-weight:800;font-size:14px}
+.psim-rows{font-size:13px;margin:10px 0}
+.psim-rows div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.psim-rows div.off{color:#c0392b;font-weight:700}
+.psim-note{font-size:11px;color:var(--sub);line-height:1.7;margin:8px 0 14px}
+.psim-sum .btn{display:block;text-align:center}

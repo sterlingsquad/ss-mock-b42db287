@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>【モック】完全個別ランニングサポート｜長野・東京・埼玉対応｜Sterling Squad</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/mock.css?v=121112300">
-<link rel="stylesheet" href="assets/fx.css?v=121112300">
+<link rel="stylesheet" href="assets/mock.css?v=122312000">
+<link rel="stylesheet" href="assets/fx.css?v=122312000">
 <style>
 .combo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:800px){.combo{grid-template-columns:1fr}}
@@ -73,7 +73,26 @@
       <tr><th>対面エリア</th><td>長野（長野運動公園・BUENO sportsジム）<br>東京近郊（代々木公園・皇居・国立競技場周辺 ほか）<br>埼玉（彩湖・道満グリーンパーク ほか）</td></tr>
       <tr><th>オンライン</th><td>全国対応（練習メニュー・動画フォームチェック・LINE相談）</td></tr>
     </table>
-    <div class="ph-hold" style="margin-top:20px">（ここに今の「料金シミュレーション」をそのまま入れます）</div>
+    <div class="psim" id="sim" data-psim>
+      <div class="psim-hd"><span class="psim-tag">SIMULATOR</span><h3>料金シミュレーション</h3><p>サポート内容を選ぶと、月額の目安がすぐに出ます。</p></div>
+      <div class="psim-body">
+        <div class="psim-ctrl">
+          <div class="psim-lbl">対象</div>
+          <div class="psim-seg" data-cat>
+            <button type="button" class="on" data-c="general">一般</button><button type="button" data-c="high">高校生</button><button type="button" data-c="junior">中学生</button><button type="button" data-c="elementary">小学生</button>
+          </div>
+          <div class="psim-lbl">サポート内容</div>
+          <div class="psim-items" data-items></div>
+        </div>
+        <div class="psim-sum">
+          <div class="psim-lbl">月額の目安</div>
+          <div class="psim-total"><b data-total>6,000</b><span>円／月</span></div>
+          <div class="psim-rows" data-rows></div>
+          <p class="psim-note">まとめ割引：20,000円以上 10%／30,000円以上 20%／40,000円以上 30%OFF<br>高校生以下は、割引後の総額からさらに20%OFF</p>
+          <a class="btn btn-y" href="trial.html#personal">この内容で相談する</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -129,7 +148,57 @@
   </div>
 </section>
 </main>
-<script src="assets/mock.js?v=121112300"></script>
-<script src="assets/fx.js?v=121112300"></script>
+<script>
+// 料金シミュレーション（単価・割引は今の本番ページと同じ。変えるときはここだけ直す）
+(function () {
+  var root = document.querySelector('[data-psim]'); if (!root) return;
+  var CLUB = { elementary: 4000, junior: 5000, high: 6000, general: 8000 };
+  var ITEMS = [
+    { id: 'face', name: '対面指導', sub: '60分', price: 12000, unit: '回' },
+    { id: 'online', name: 'フォーム分析＆オンライン指導', sub: '60分', price: 8000, unit: '回' },
+    { id: 'menu', name: '練習メニュー作成', sub: '毎月', price: 6000, unit: '月', max: 1 },
+    { id: 'club', name: 'クラブ練習会', sub: '長野・ME-3', price: 8000, unit: '月', max: 1 },
+    { id: 'line', name: 'LINEでの質問・相談', sub: '基本付帯', price: 0, unit: '月', max: 1, fixed: true }
+  ];
+  var st = { cat: 'general', n: { face: 0, online: 0, menu: 1, club: 0, line: 1 } };
+  var yen = function (v) { return v.toLocaleString('ja-JP'); };
+  var $items = root.querySelector('[data-items]'), $total = root.querySelector('[data-total]'), $rows = root.querySelector('[data-rows]');
+  root.querySelector('[data-cat]').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    st.cat = b.dataset.c;
+    root.querySelectorAll('[data-cat] button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    render();
+  });
+  $items.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-id]'); if (!b) return;
+    var it = ITEMS.filter(function (x) { return x.id === b.dataset.id; })[0];
+    st.n[it.id] = Math.max(0, Math.min(it.max || 99, st.n[it.id] + Number(b.dataset.d)));
+    render();
+  });
+  function render() {
+    ITEMS[3].price = CLUB[st.cat];
+    var sub = 0, rows = [];
+    $items.innerHTML = ITEMS.map(function (it) {
+      var n = st.n[it.id], on = n > 0;
+      if (on) { sub += it.price * n; rows.push([it.name + (it.unit === '回' ? ' × ' + n + '回' : ''), it.price * n]); }
+      var ctl = it.fixed ? '<span class="psim-inc">付帯</span>' : it.max === 1
+        ? '<button type="button" class="psim-tg' + (on ? ' on' : '') + '" data-id="' + it.id + '" data-d="' + (on ? -1 : 1) + '" aria-pressed="' + on + '"><i></i></button>'
+        : '<div class="psim-step"><button type="button" data-id="' + it.id + '" data-d="-1"' + (n ? '' : ' disabled') + ' aria-label="減らす">−</button><b>' + n + '</b><button type="button" data-id="' + it.id + '" data-d="1" aria-label="増やす">＋</button></div>';
+      return '<div class="psim-it' + (on ? ' on' : '') + '"><div><b>' + it.name + '</b><small>' + it.sub + '・' + (it.price ? yen(it.price) + '円／' + it.unit : '0円') + '</small></div>' + ctl + '</div>';
+    }).join('');
+    var rate = sub >= 40000 ? .3 : sub >= 30000 ? .2 : sub >= 20000 ? .1 : 0;
+    var vol = Math.floor(sub * rate), after = sub - vol;
+    var stu = st.cat !== 'general' && sub > 0 ? Math.floor(after * .2) : 0, total = after - stu;
+    $total.textContent = yen(total);
+    var h = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + yen(r[1]) + '円</b></div>'; });
+    if (vol) h.push('<div class="off"><span>まとめ割引 ' + rate * 100 + '%OFF</span><b>−' + yen(vol) + '円</b></div>');
+    if (stu) h.push('<div class="off"><span>学割 20%OFF</span><b>−' + yen(stu) + '円</b></div>');
+    $rows.innerHTML = h.join('');
+  }
+  render();
+})();
+</script>
+<script src="assets/mock.js?v=122312000"></script>
+<script src="assets/fx.js?v=122312000"></script>
 </body>
 </html>

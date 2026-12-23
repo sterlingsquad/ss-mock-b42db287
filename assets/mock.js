@@ -126,15 +126,18 @@
     document.querySelectorAll('.coach, .cprof').forEach(function (el) { cio.observe(el); });
   }
 
-  // フォームの条件付き表示（data-show="name=値1|値2"。本番は Conditional Fields for CF7 で同じ動きにする）
+  // フォームの条件付き表示（本番は Conditional Fields for CF7 で同じ動きにする）
+  // data-show="name=値1|値2"。「;」はまたは、「&」はかつ（例："plan=a|b;plan=c&grade=kid"）
   document.querySelectorAll('[data-show]').forEach(function (el) {
-    var m = el.dataset.show.split('='), vals = m[1].split('|');
     var form = el.closest('form');
-    function upd() {
-      var on = Array.prototype.some.call(form.querySelectorAll('[name="' + m[0] + '"]'), function (i) {
+    function hit(cond) {
+      var m = cond.split('='), vals = m[1].split('|');
+      return Array.prototype.some.call(form.querySelectorAll('[name="' + m[0] + '"]'), function (i) {
         return (i.type === 'radio' ? i.checked : true) && vals.indexOf(i.value) >= 0;
       });
-      el.style.display = on ? '' : 'none';
+    }
+    function upd() {
+      el.style.display = el.dataset.show.split(';').some(function (any) { return any.split('&').every(hit); }) ? '' : 'none';
     }
     form.addEventListener('change', upd); upd();
   });
